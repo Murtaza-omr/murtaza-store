@@ -1138,7 +1138,7 @@ footer strong{color:var(--ink)}
             <kbd>/</kbd>
           </div>
           <select class="sel" id="sort" aria-label="ترتيب المنتجات">
-            <option value="default">الترتيب: الافتراضي</option>
+            <option value="default">الترتيب: الأحدث أولاً</option>
             <option value="featured">المميزة (ماليزي) أولاً</option>
             <option value="az">أبجدياً (أ - ي)</option>
             <option value="cat">حسب القسم</option>
@@ -2080,6 +2080,19 @@ families.forEach(function(f){
   f.itemRange = items.length > 1 ? (items[0] + " – " + items[items.length - 1]) : items[0];
   f.kw += " " + items.join(" ").toLowerCase() + " " + items.map(function(x){ return x.replace("-", ""); }).join(" ").toLowerCase();
 });
+function itemNum(item){
+  // Highest ITM number inside the family/sku — newest-first sort key.
+  var best = 0;
+  var nos = (item && item.isFam && item.skuIds && item.skuIds.length)
+    ? item.skuIds.map(function(id){ return skuMap[id] ? skuMap[id].itemNo : ""; })
+    : [(item && item.itemNo) || ""];
+  nos.forEach(function(no){
+    var m = /^ITM-(\d+)$/.exec(no || "");
+    if (m) best = Math.max(best, parseInt(m[1], 10));
+  });
+  return best;
+}
+function byNewest(a, b){ return itemNum(b) - itemNum(a); }
 function itemLabel(item){
   if (!item) return "";
   if (item.isFam) return item.skuIds.length > 1 ? ("أرقام الأيتم: " + item.itemRange) : ("رقم الأيتم: " + item.itemNo);
@@ -2875,8 +2888,11 @@ function render(){
     return true;
   });
 
-  if (sortBy === "featured"){
-    out = out.slice().sort(function(a,b){ return (b.feat?1:0) - (a.feat?1:0); });
+  if (sortBy === "default" || sortBy === "newest"){
+    // الأحدث أولاً: تنازلياً بأعلى رقم أيتم، والقديمة بالأسفل
+    out = out.slice().sort(byNewest);
+  } else if (sortBy === "featured"){
+    out = out.slice().sort(function(a,b){ return ((b.feat?1:0) - (a.feat?1:0)) || byNewest(a,b); });
   } else if (sortBy === "az"){
     out = out.slice().sort(function(a,b){ return a.n.localeCompare(b.n, "ar"); });
   } else if (sortBy === "cat"){

@@ -1082,6 +1082,7 @@ footer strong{color:var(--ink)}
           <a class="btn wa" href="https://wa.me/9647716689511" target="_blank" rel="noopener">واتساب: <span dir="ltr">0771 668 9511</span></a>
           <a class="btn wa" href="https://wa.me/9647902833984" target="_blank" rel="noopener">واتساب سريع</a>
           <a class="btn outline-light" href="#products">تصفح المنتجات</a>
+          <a class="btn outline-light" href="https://maps.app.goo.gl/LP9QooHweKqHwUnd7?g_st=ic" target="_blank" rel="noopener">📍 موقع المحل على الخريطة</a>
         </div>
 
         <div class="hero-stats">
@@ -1420,10 +1421,7 @@ footer strong{color:var(--ink)}
         <h2 class="t" style="margin-bottom:8px">وين موقعنا؟</h2>
         <p style="color:var(--muted);margin:0 0 18px">حيّاكم الله بمعرض المرتضى. تكدر تفتح الموقع مباشرة على خرائط كوكل وتوصل إلنا بسهولة، أو تشارك رابط المتجر ويه صديقك أو الخلفة.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn main" href="https://maps.app.goo.gl/bnpiNw3pMbX6MVDp9" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            افتح الموقع بخرائط كوكل
-          </a>
+          <a class="btn main" href="https://maps.app.goo.gl/LP9QooHweKqHwUnd7?g_st=ic" target="_blank" rel="noopener">📍 موقع المحل على الخريطة</a>
           <button class="btn ghost" type="button" id="shareStoreBtn">مشاركة المتجر</button>
         </div>
       </div>
@@ -1446,6 +1444,7 @@ footer strong{color:var(--ink)}
           <a class="btn wa" href="https://wa.me/9647755661700" target="_blank" rel="noopener">واتساب 0775 566 1700</a>
           <a class="btn wa" href="https://wa.me/9647716689511" target="_blank" rel="noopener">واتساب 0771 668 9511</a>
           <a class="btn outline-light" href="tel:+9647755661700">اتصال مباشر</a>
+          <a class="btn outline-light" href="https://maps.app.goo.gl/LP9QooHweKqHwUnd7?g_st=ic" target="_blank" rel="noopener">📍 موقع المحل على الخريطة</a>
         </div>
       </div>
     </div>
@@ -1456,7 +1455,8 @@ footer strong{color:var(--ink)}
   <div class="wrap">
     <div>© <span id="yr"></span> <strong>معرض المرتضى</strong> — كهربائيات وعدد يدوية ومواد صحية وإنشائية.<br>
       واتساب: <a href="https://wa.me/9647755661700" target="_blank" rel="noopener" dir="ltr">0775 566 1700</a> ·
-      <a href="https://wa.me/9647716689511" target="_blank" rel="noopener" dir="ltr">0771 668 9511</a></div>
+      <a href="https://wa.me/9647716689511" target="_blank" rel="noopener" dir="ltr">0771 668 9511</a><br>
+      <a href="https://maps.app.goo.gl/LP9QooHweKqHwUnd7?g_st=ic" target="_blank" rel="noopener">📍 موقع المحل على الخريطة</a></div>
     <button type="button" id="adminOpenBtn" class="copy-btn" style="margin:6px 0">دخول الأدمن</button>
     <div class="dev-badge" aria-label="مطور الموقع Murtaza">
       <span>⚡</span>
@@ -3087,7 +3087,7 @@ if (copyBtn2El) copyBtn2El.addEventListener("click", function(){
   copyText(PHONE_DISPLAY2, "اننسخ الرقم: " + PHONE_DISPLAY2);
 });
 document.getElementById("shareStoreBtn").addEventListener("click", function(){
-  var txt = "معرض المرتضى — كهربائيات وعدد ومواد صحية وإنشائية\nللطلب عبر واتساب: " + PHONE_DISPLAY + "\nhttps://maps.app.goo.gl/bnpiNw3pMbX6MVDp9";
+  var txt = "معرض المرتضى — كهربائيات وعدد ومواد صحية وإنشائية\nللطلب عبر واتساب: " + PHONE_DISPLAY + "\nhttps://maps.app.goo.gl/LP9QooHweKqHwUnd7?g_st=ic";
   if (navigator.share) navigator.share({ title:"معرض المرتضى", text:txt }).catch(function(){});
   else copyText(txt, "اننسخ رابط ومعلومات المعرض");
 });
